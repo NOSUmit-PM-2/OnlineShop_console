@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShop
 {
-    public class Product
+    public class Product: IComparable<Product>
     {
         public decimal Price { get; }
         public string Name { get; }
@@ -22,6 +22,11 @@ namespace OnlineShop
         public override string ToString()
         {
             return $"{Name} ({Description} - {Price})";
+        }
+
+        public int CompareTo(Product other)
+        {
+            return string.Compare(this.Name,other.Name);
         }
     }
 }
