@@ -10,10 +10,20 @@ namespace OnlineShop
     {
         List<CartItem> items = new List<CartItem>();
 
-        public int Count { get {return items.Count();} }
+        public int Count { get {return items.Count(); } }
 
         public void Add(Product product)
-            { items.Add(new CartItem(product)); }
+        {
+            foreach (var item in items)
+            {
+                if (item.Product.Name == product.Name)
+                {
+                    item.Count++;
+                    return;
+                }
+            }
+            items.Add(new CartItem(product));
+        }
 
         public void Delete(CartItem delItem)
         {
