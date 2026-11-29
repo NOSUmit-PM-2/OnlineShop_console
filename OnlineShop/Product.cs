@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShop
 {
-    public class Product
+    public class Product: IComparable<Product>
     {
         //int Id { get; }
         //static int article = 0;
@@ -28,6 +28,12 @@ namespace OnlineShop
         public override string ToString()
         {
             return $"{Id}: {Name} ({Description} - {Price})";
+        }
+
+
+        int IComparable<Product>.CompareTo(Product other)
+        {
+            return this.Name.CompareTo(other.Name);
         }
     }
 }

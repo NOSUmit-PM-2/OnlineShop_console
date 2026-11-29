@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,10 +7,11 @@ using System.Threading.Tasks;
 
 namespace OnlineShop
 {
-    public class Catalog
+    public class Catalog:IEnumerable, IEnumerator
     {
         List<Product> listProducts = new List<Product>();
-        
+
+        int ind = -1;
 
         public Product this[int index]
         {
@@ -32,6 +34,8 @@ namespace OnlineShop
             //set { ... }
         }
 
+        public object Current => listProducts[ind];
+
         public void Add(Product product)
         {
             listProducts.Add(product);
@@ -42,5 +46,42 @@ namespace OnlineShop
             return listProducts.ToArray();
         }
 
+        public IEnumerator GetEnumerator()
+        {
+            Reset();
+            return this;
+        }
+
+        public bool MoveNext()
+        {
+            ind++;
+
+            if(ind >= listProducts.Count)
+                return false;
+            return true;
+        }
+
+        public void Reset()
+        {
+            ind = -1;
+        }
+
+        public void SortByName(bool isSortedByName)
+        {
+            if (!isSortedByName)
+                listProducts.Sort();
+            else
+                listProducts.Reverse();
+        }
+
+        public void SortByPrice(bool isSortedByPrice)
+        {
+            if (!isSortedByPrice)
+            {
+                listProducts.Sort((item1, item2) => item1.Price.CompareTo(item2.Price));
+            }
+            else
+                listProducts.Reverse();
+        }
     }
 }

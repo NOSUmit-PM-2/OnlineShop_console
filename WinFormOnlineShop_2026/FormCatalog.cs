@@ -6,22 +6,24 @@ namespace WinFormOnlineShop_2026
     {
         Catalog catalog = new Catalog();
         Cart cart = new Cart();
+        bool isSortedByName = false;
+        bool isSortedByPrice = false;
         public FormCatalog()
         {
             InitializeComponent();
+            catalog.Add(new Product("Тапки", 250, "пляжные"));
             catalog.Add(new Product("Вертолет", 100, "игрушка веселая"));
             catalog.Add(new Product("Майка", 1005, "с принтом"));
-            catalog.Add(new Product("Тапки", 250, "пляжные"));
             catalog.Add(new Product("Тетрадь", 17, "по информатике"));
-
 
             ShowCatalog();
         }
 
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             int i = 0;
-            foreach (Product product in catalog.getAll())
+            foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{++i} {product}");
         }
 
@@ -57,6 +59,20 @@ namespace WinFormOnlineShop_2026
         {
             CartForm cartForm = new CartForm(cart);
             cartForm.ShowDialog();
+        }
+
+        private void buttonByPrice_Click(object sender, EventArgs e)
+        {
+            catalog.SortByPrice(isSortedByPrice);
+            isSortedByPrice = !isSortedByPrice;
+            ShowCatalog();
+        }
+
+        private void buttonByName_Click(object sender, EventArgs e)
+        {
+            catalog.SortByName(isSortedByName);
+            isSortedByName = !isSortedByName;
+            ShowCatalog();
         }
     }
 }

@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panelCatalog = new Panel();
+            buttonByName = new Button();
+            buttonByPrice = new Button();
             listBoxCatalog = new ListBox();
             label1 = new Label();
             splitter1 = new Splitter();
@@ -45,6 +47,8 @@
             // 
             // panelCatalog
             // 
+            panelCatalog.Controls.Add(buttonByName);
+            panelCatalog.Controls.Add(buttonByPrice);
             panelCatalog.Controls.Add(listBoxCatalog);
             panelCatalog.Controls.Add(label1);
             panelCatalog.Dock = DockStyle.Left;
@@ -53,6 +57,26 @@
             panelCatalog.Name = "panelCatalog";
             panelCatalog.Size = new Size(412, 600);
             panelCatalog.TabIndex = 0;
+            // 
+            // buttonByName
+            // 
+            buttonByName.Location = new Point(312, 31);
+            buttonByName.Name = "buttonByName";
+            buttonByName.Size = new Size(94, 29);
+            buttonByName.TabIndex = 3;
+            buttonByName.Text = "По имени";
+            buttonByName.UseVisualStyleBackColor = true;
+            buttonByName.Click += buttonByName_Click;
+            // 
+            // buttonByPrice
+            // 
+            buttonByPrice.Location = new Point(200, 31);
+            buttonByPrice.Name = "buttonByPrice";
+            buttonByPrice.Size = new Size(94, 29);
+            buttonByPrice.TabIndex = 2;
+            buttonByPrice.Text = "По цене";
+            buttonByPrice.UseVisualStyleBackColor = true;
+            buttonByPrice.Click += buttonByPrice_Click;
             // 
             // listBoxCatalog
             // 
@@ -191,5 +215,7 @@
         private Button button1;
         private Button cartViewBtn;
         private Label labelProductPrice;
+        private Button buttonByName;
+        private Button buttonByPrice;
     }
 }
