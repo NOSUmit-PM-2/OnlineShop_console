@@ -6,23 +6,30 @@ namespace WinFormOnlineShop_2026
     {
         Catalog catalog = new Catalog();
         Cart cart = new Cart();
+        bool sortNameAscending = true;
+        bool sortPriceAscending = true;
+
+
         public FormCatalog()
         {
             InitializeComponent();
             catalog.Add(new Product("Вертолет", 100, "игрушка веселая"));
+            catalog.Add(new Product("Тетрадь", 17, "по информатике"));
             catalog.Add(new Product("Майка", 1005, "с принтом"));
             catalog.Add(new Product("Тапки", 250, "пляжные"));
-            catalog.Add(new Product("Тетрадь", 17, "по информатике"));
+           
             ShowCatalog();
-
-            listBoxCatalog.SelectedIndex = 0;//сделано, чтобы изначально показывался самый первый товар
         }
 
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             int i = 0;
-            foreach (Product product in catalog.getAll())
+            foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{++i} {product}");
+
+            if (listBoxCatalog.Items.Count > 0)
+                listBoxCatalog.SelectedIndex = 0;//сделано, чтобы изначально показывался самый первый товар
         }
 
         private void listBoxCatalog_SelectedIndexChanged(object sender, EventArgs e)
@@ -49,6 +56,20 @@ namespace WinFormOnlineShop_2026
         {
             FormCart windowCart = new FormCart(this.cart);
             windowCart.ShowDialog();
+        }
+
+        private void buttonSortName_Click(object sender, EventArgs e)
+        {
+            catalog.SortByName(sortNameAscending);
+            sortNameAscending = !sortNameAscending;
+            ShowCatalog();
+        }
+
+        private void buttonSortPrice_Click(object sender, EventArgs e)
+        {
+            catalog.SortByPrice(sortPriceAscending);
+            sortPriceAscending = !sortPriceAscending;
+            ShowCatalog();
         }
     }
 }

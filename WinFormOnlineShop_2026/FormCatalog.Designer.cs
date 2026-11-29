@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panelCatalog = new Panel();
+            buttonSortPrice = new Button();
+            buttonSortName = new Button();
             listBoxCatalog = new ListBox();
             label1 = new Label();
             splitter1 = new Splitter();
@@ -45,14 +47,36 @@
             // 
             // panelCatalog
             // 
+            panelCatalog.Controls.Add(buttonSortPrice);
+            panelCatalog.Controls.Add(buttonSortName);
             panelCatalog.Controls.Add(listBoxCatalog);
             panelCatalog.Controls.Add(label1);
             panelCatalog.Dock = DockStyle.Left;
             panelCatalog.Location = new Point(0, 0);
             panelCatalog.Margin = new Padding(3, 4, 3, 4);
             panelCatalog.Name = "panelCatalog";
-            panelCatalog.Size = new Size(288, 600);
+            panelCatalog.Size = new Size(303, 600);
             panelCatalog.TabIndex = 0;
+            // 
+            // buttonSortPrice
+            // 
+            buttonSortPrice.Location = new Point(31, 510);
+            buttonSortPrice.Name = "buttonSortPrice";
+            buttonSortPrice.Size = new Size(251, 29);
+            buttonSortPrice.TabIndex = 3;
+            buttonSortPrice.Text = "Сортировать по цене";
+            buttonSortPrice.UseVisualStyleBackColor = true;
+            buttonSortPrice.Click += buttonSortPrice_Click;
+            // 
+            // buttonSortName
+            // 
+            buttonSortName.Location = new Point(31, 475);
+            buttonSortName.Name = "buttonSortName";
+            buttonSortName.Size = new Size(251, 29);
+            buttonSortName.TabIndex = 2;
+            buttonSortName.Text = "Сортировать по имени";
+            buttonSortName.UseVisualStyleBackColor = true;
+            buttonSortName.Click += buttonSortName_Click;
             // 
             // listBoxCatalog
             // 
@@ -60,7 +84,7 @@
             listBoxCatalog.Location = new Point(31, 84);
             listBoxCatalog.Margin = new Padding(3, 4, 3, 4);
             listBoxCatalog.Name = "listBoxCatalog";
-            listBoxCatalog.Size = new Size(204, 464);
+            listBoxCatalog.Size = new Size(251, 384);
             listBoxCatalog.TabIndex = 1;
             listBoxCatalog.SelectedIndexChanged += listBoxCatalog_SelectedIndexChanged;
             // 
@@ -75,7 +99,7 @@
             // 
             // splitter1
             // 
-            splitter1.Location = new Point(288, 0);
+            splitter1.Location = new Point(303, 0);
             splitter1.Margin = new Padding(3, 4, 3, 4);
             splitter1.Name = "splitter1";
             splitter1.Size = new Size(3, 600);
@@ -92,10 +116,10 @@
             panelProduct.Controls.Add(labelProductName);
             panelProduct.Controls.Add(label2);
             panelProduct.Dock = DockStyle.Fill;
-            panelProduct.Location = new Point(291, 0);
+            panelProduct.Location = new Point(306, 0);
             panelProduct.Margin = new Padding(3, 4, 3, 4);
             panelProduct.Name = "panelProduct";
-            panelProduct.Size = new Size(623, 600);
+            panelProduct.Size = new Size(608, 600);
             panelProduct.TabIndex = 2;
             // 
             // buttonGoToCart
@@ -190,5 +214,7 @@
         private Button buttonAddToCart;
         private Label labelPrice;
         private Button buttonGoToCart;
+        private Button buttonSortPrice;
+        private Button buttonSortName;
     }
 }

@@ -79,7 +79,7 @@ namespace OnlineShop
             }
         }
 
-        public void SortByPrice(bool  ascending)
+        public void SortByPrice(bool ascending)
         {
             listProducts.Sort(CompareProductsByPrice);
             if (!ascending)
