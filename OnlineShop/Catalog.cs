@@ -70,5 +70,31 @@ namespace OnlineShop
             return new CatalogEnumerator(listProducts);
         }
 
+        public void SortByName(bool ascending)
+        {
+            listProducts.Sort();
+            if(!ascending)
+            {
+                listProducts.Reverse();
+            }
+        }
+
+        public void SortByPrice(bool  ascending)
+        {
+            listProducts.Sort(CompareProductsByPrice);
+            if (!ascending)
+            {
+                listProducts.Reverse();
+            }
+        }
+
+        private int CompareProductsByPrice(Product first, Product second)
+        {
+            if (first.Price > second.Price)
+                return 1;
+            if(first.Price < second.Price)
+                return -1;
+            return 0;
+        }
     }
 }
