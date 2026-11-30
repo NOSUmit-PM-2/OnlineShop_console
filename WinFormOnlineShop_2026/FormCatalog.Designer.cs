@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panelCatalog = new Panel();
+            buttonSortPrice = new Button();
+            buttonSortName = new Button();
             listBoxCatalog = new ListBox();
             label1 = new Label();
             splitter1 = new Splitter();
@@ -45,38 +47,63 @@
             // 
             // panelCatalog
             // 
+            panelCatalog.Controls.Add(buttonSortPrice);
+            panelCatalog.Controls.Add(buttonSortName);
             panelCatalog.Controls.Add(listBoxCatalog);
             panelCatalog.Controls.Add(label1);
             panelCatalog.Dock = DockStyle.Left;
             panelCatalog.Location = new Point(0, 0);
             panelCatalog.Name = "panelCatalog";
-            panelCatalog.Size = new Size(252, 450);
+            panelCatalog.Size = new Size(414, 588);
             panelCatalog.TabIndex = 0;
+            // 
+            // buttonSortPrice
+            // 
+            buttonSortPrice.BackColor = SystemColors.GradientInactiveCaption;
+            buttonSortPrice.Location = new Point(223, 71);
+            buttonSortPrice.Name = "buttonSortPrice";
+            buttonSortPrice.Size = new Size(155, 23);
+            buttonSortPrice.TabIndex = 3;
+            buttonSortPrice.Text = "Сортировать по цене";
+            buttonSortPrice.UseVisualStyleBackColor = false;
+            buttonSortPrice.Click += buttonSortPrice_Click;
+            // 
+            // buttonSortName
+            // 
+            buttonSortName.BackColor = SystemColors.GradientInactiveCaption;
+            buttonSortName.Location = new Point(27, 71);
+            buttonSortName.Name = "buttonSortName";
+            buttonSortName.Size = new Size(155, 23);
+            buttonSortName.TabIndex = 2;
+            buttonSortName.Text = "Сортировать по имени";
+            buttonSortName.UseVisualStyleBackColor = false;
+            buttonSortName.Click += buttonSortName_Click;
             // 
             // listBoxCatalog
             // 
             listBoxCatalog.FormattingEnabled = true;
             listBoxCatalog.ItemHeight = 15;
-            listBoxCatalog.Location = new Point(27, 63);
+            listBoxCatalog.Location = new Point(27, 120);
             listBoxCatalog.Name = "listBoxCatalog";
-            listBoxCatalog.Size = new Size(219, 349);
+            listBoxCatalog.Size = new Size(369, 424);
             listBoxCatalog.TabIndex = 1;
             listBoxCatalog.SelectedIndexChanged += listBoxCatalog_SelectedIndexChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label1.Location = new Point(27, 30);
             label1.Name = "label1";
-            label1.Size = new Size(95, 15);
+            label1.Size = new Size(124, 21);
             label1.TabIndex = 0;
             label1.Text = "Список товаров";
             // 
             // splitter1
             // 
-            splitter1.Location = new Point(252, 0);
+            splitter1.Location = new Point(414, 0);
             splitter1.Name = "splitter1";
-            splitter1.Size = new Size(3, 450);
+            splitter1.Size = new Size(3, 588);
             splitter1.TabIndex = 1;
             splitter1.TabStop = false;
             // 
@@ -90,17 +117,16 @@
             panelProduct.Controls.Add(labelProductName);
             panelProduct.Controls.Add(label2);
             panelProduct.Dock = DockStyle.Fill;
-            panelProduct.Location = new Point(255, 0);
+            panelProduct.Location = new Point(417, 0);
             panelProduct.Name = "panelProduct";
-            panelProduct.Size = new Size(545, 450);
+            panelProduct.Size = new Size(462, 588);
             panelProduct.TabIndex = 2;
-            panelProduct.Paint += panelProduct_Paint;
             // 
             // buttonShowCart
             // 
             buttonShowCart.BackColor = Color.Thistle;
             buttonShowCart.Font = new Font("Bahnschrift SemiBold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            buttonShowCart.Location = new Point(114, 380);
+            buttonShowCart.Location = new Point(79, 386);
             buttonShowCart.Name = "buttonShowCart";
             buttonShowCart.Size = new Size(286, 48);
             buttonShowCart.TabIndex = 6;
@@ -112,7 +138,7 @@
             // 
             buttonAddToCart.BackColor = SystemColors.ActiveCaption;
             buttonAddToCart.Font = new Font("Bahnschrift", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            buttonAddToCart.Location = new Point(114, 298);
+            buttonAddToCart.Location = new Point(79, 304);
             buttonAddToCart.Name = "buttonAddToCart";
             buttonAddToCart.Size = new Size(286, 48);
             buttonAddToCart.TabIndex = 5;
@@ -124,7 +150,7 @@
             // 
             labelPrice.AutoSize = true;
             labelPrice.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelPrice.Location = new Point(114, 251);
+            labelPrice.Location = new Point(79, 257);
             labelPrice.Name = "labelPrice";
             labelPrice.Size = new Size(74, 30);
             labelPrice.TabIndex = 4;
@@ -135,7 +161,7 @@
             labelDescription.BackColor = SystemColors.ActiveCaption;
             labelDescription.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 204);
             labelDescription.ForeColor = SystemColors.ActiveCaptionText;
-            labelDescription.Location = new Point(114, 98);
+            labelDescription.Location = new Point(79, 104);
             labelDescription.Name = "labelDescription";
             labelDescription.Size = new Size(286, 132);
             labelDescription.TabIndex = 3;
@@ -145,7 +171,7 @@
             // 
             labelProductName.AutoSize = true;
             labelProductName.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelProductName.Location = new Point(114, 58);
+            labelProductName.Location = new Point(79, 64);
             labelProductName.Name = "labelProductName";
             labelProductName.Size = new Size(186, 30);
             labelProductName.TabIndex = 2;
@@ -154,7 +180,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(114, 30);
+            label2.Location = new Point(79, 36);
             label2.Name = "label2";
             label2.Size = new Size(98, 15);
             label2.TabIndex = 1;
@@ -164,7 +190,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(879, 588);
             Controls.Add(panelProduct);
             Controls.Add(splitter1);
             Controls.Add(panelCatalog);
@@ -190,5 +216,7 @@
         private Label labelPrice;
         private Button buttonAddToCart;
         private Button buttonShowCart;
+        private Button buttonSortPrice;
+        private Button buttonSortName;
     }
 }

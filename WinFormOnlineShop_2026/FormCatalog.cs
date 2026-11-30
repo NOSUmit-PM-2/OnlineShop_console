@@ -23,9 +23,15 @@ namespace WinFormOnlineShop_2026
 
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             int i = 0;
-            foreach (Product product in catalog.getAll())
+            foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{++i} {product}");
+
+            if (listBoxCatalog.Items.Count > 0)
+            {
+                listBoxCatalog.SelectedIndex = 0;
+            }
         }
 
         private void listBoxCatalog_SelectedIndexChanged(object sender, EventArgs e)
@@ -57,9 +63,17 @@ namespace WinFormOnlineShop_2026
             }
         }
 
-        private void panelProduct_Paint(object sender, PaintEventArgs e)
-        {
 
+        private void buttonSortName_Click(object sender, EventArgs e)
+        {
+            catalog.SortByName();
+            ShowCatalog();
+        }
+
+        private void buttonSortPrice_Click(object sender, EventArgs e)
+        {
+            catalog.SortByPrice();
+            ShowCatalog();
         }
     }
 }
