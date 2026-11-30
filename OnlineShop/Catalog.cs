@@ -12,16 +12,13 @@ namespace OnlineShop
         List<Product> listProducts = new List<Product>();
         int article;
 
-        public Product this[int index]
+        public void Sort(IComparer<Product> comparer)
         {
-            //get 
-            //{
-            //    index--;
-            //    if (index >= 0 && index < listProducts.Count)
-            //        return listProducts[index]; 
-            //    return null;
-            //}
+            listProducts.Sort(comparer);
+        }
 
+        public Product this[int index]
+        { 
             get
             {
                 index--;
@@ -29,8 +26,6 @@ namespace OnlineShop
                     return listProducts[index]; 
                 throw new IndexOutOfRangeException();    
             }
-
-            //set { ... }
         }
 
         public void Add(Product product)
@@ -39,10 +34,10 @@ namespace OnlineShop
             listProducts.Add(product);
         }
 
-        public Product[] getAll()
+        /*public Product[] getAll()
         {
             return listProducts.ToArray();
-        }
+        }*/
 
         public IEnumerator GetEnumerator()
         {

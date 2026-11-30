@@ -20,8 +20,9 @@ namespace WinFormOnlineShop_2026
 
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             int i = 0;
-            foreach (Product product in catalog.getAll())
+            foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{++i} {product}");
         }
 
@@ -44,13 +45,9 @@ namespace WinFormOnlineShop_2026
             if (choosenProduct != null)
             {
                 if (!userCart.Contains(cartItem.Product))
-                {
                     userCart.Add(choosenProduct);
-                }
                 else
-                {
                     cartItem.Count++;
-                }
 
             }
         }
@@ -63,14 +60,18 @@ namespace WinFormOnlineShop_2026
 
         private void buttonSortByLetters_Click(object sender, EventArgs e)
         {
-            string text = "а";
-            foreach (var item in catalog)
-            {
-                if (((Product)item).Name == "Майка")
-                    text = "ВОТ";
+            IComparer<Product> comparer = new ProductNameComparer();
+            catalog.Sort(comparer);
 
-            }
-            MessageBox.Show(text);
+            ShowCatalog();
+        }
+
+        private void buttonSortByPrice_Click(object sender, EventArgs e)
+        {
+            IComparer<Product> comparer = new ProductPriceComparer();
+            catalog.Sort(comparer);
+
+            ShowCatalog();
         }
     }
 }

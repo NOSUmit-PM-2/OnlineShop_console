@@ -12,7 +12,7 @@ namespace OnlineShop
         static void ShowCatalog()
         {
             int i = 0;
-            foreach(Product product in catalog.getAll())
+            foreach(Product product in catalog)
                 Console.WriteLine($"{++i} {product}");
         }
 

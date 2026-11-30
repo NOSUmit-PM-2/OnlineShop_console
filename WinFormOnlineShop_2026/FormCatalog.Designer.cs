@@ -76,6 +76,7 @@
             buttonSortByPrice.TabIndex = 2;
             buttonSortByPrice.Text = "⇵";
             buttonSortByPrice.UseVisualStyleBackColor = true;
+            buttonSortByPrice.Click += buttonSortByPrice_Click;
             // 
             // listBoxCatalog
             // 

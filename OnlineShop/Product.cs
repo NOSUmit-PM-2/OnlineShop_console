@@ -30,4 +30,20 @@ namespace OnlineShop
             return $"{Name} ({Description} - {Price})";
         }
     }
+    public class ProductNameComparer : IComparer<Product>
+    {
+        public int Compare(Product x, Product y)
+        {
+            return string.Compare(x.Name, y.Name);
+        }
+    }
+
+    public class ProductPriceComparer : IComparer<Product>
+    {
+        public int Compare(Product x, Product y)
+        {
+            return x.Price.CompareTo(y.Price);
+        }
+    }
+
 }
