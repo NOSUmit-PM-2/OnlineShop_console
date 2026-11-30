@@ -33,13 +33,13 @@
             label1 = new Label();
             splitter1 = new Splitter();
             panelProduct = new Panel();
+            buttonSortByPrice = new Button();
+            buttonSortByName = new Button();
             buttonOpenBasket = new Button();
             buttonAddToBasket = new Button();
             labelDescription = new Label();
             labelProductName = new Label();
             label2 = new Label();
-            buttonSortByName = new Button();
-            buttonSortByPrice = new Button();
             panelCatalog.SuspendLayout();
             panelProduct.SuspendLayout();
             SuspendLayout();
@@ -97,6 +97,26 @@
             panelProduct.Size = new Size(545, 450);
             panelProduct.TabIndex = 2;
             // 
+            // buttonSortByPrice
+            // 
+            buttonSortByPrice.Location = new Point(6, 41);
+            buttonSortByPrice.Name = "buttonSortByPrice";
+            buttonSortByPrice.Size = new Size(147, 23);
+            buttonSortByPrice.TabIndex = 7;
+            buttonSortByPrice.Text = "Сортировать по цене";
+            buttonSortByPrice.UseVisualStyleBackColor = true;
+            buttonSortByPrice.Click += buttonSortByPrice_Click;
+            // 
+            // buttonSortByName
+            // 
+            buttonSortByName.Location = new Point(6, 12);
+            buttonSortByName.Name = "buttonSortByName";
+            buttonSortByName.Size = new Size(147, 23);
+            buttonSortByName.TabIndex = 6;
+            buttonSortByName.Text = "Сортировать по имени";
+            buttonSortByName.UseVisualStyleBackColor = true;
+            buttonSortByName.Click += buttonSortByName_Click;
+            // 
             // buttonOpenBasket
             // 
             buttonOpenBasket.Location = new Point(111, 389);
@@ -146,24 +166,6 @@
             label2.Size = new Size(98, 15);
             label2.TabIndex = 1;
             label2.Text = "Карточка товара";
-            // 
-            // buttonSortByName
-            // 
-            buttonSortByName.Location = new Point(6, 12);
-            buttonSortByName.Name = "buttonSortByName";
-            buttonSortByName.Size = new Size(147, 23);
-            buttonSortByName.TabIndex = 6;
-            buttonSortByName.Text = "Сортировать по имени";
-            buttonSortByName.UseVisualStyleBackColor = true;
-            // 
-            // buttonSortByPrice
-            // 
-            buttonSortByPrice.Location = new Point(6, 41);
-            buttonSortByPrice.Name = "buttonSortByPrice";
-            buttonSortByPrice.Size = new Size(147, 23);
-            buttonSortByPrice.TabIndex = 7;
-            buttonSortByPrice.Text = "Сортировать по цене";
-            buttonSortByPrice.UseVisualStyleBackColor = true;
             // 
             // FormCatalog
             // 

@@ -71,9 +71,39 @@ namespace OnlineShop
         {  return listProducts.Count; }
         public void RemoveAt(int index)
         { listProducts.RemoveAt(index); }
+
         public IEnumerator GetEnumerator()
         {
             return new CatalogEnumerator(listProducts);
+        }
+
+        public void NameSort()
+        {
+            listProducts.Sort();
+        }
+
+        public void NameSortReverse()
+        {
+            listProducts.Reverse();
+        }
+
+        public void PriceSort()
+        {
+            listProducts.Sort(ComparePrices);
+        }
+
+        public void PriceSortReverse()
+        { 
+            listProducts.Reverse(); 
+        }
+
+        private int ComparePrices(Product first, Product second)
+        {
+            if (first.Price > second.Price)
+                return 1;
+            if (first.Price < second.Price)
+                return -1;
+            return 0;
         }
     }
 }

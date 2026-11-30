@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShop
 {
+
     public class Product: IComparable<Product>
     {
         public decimal Price { get; }

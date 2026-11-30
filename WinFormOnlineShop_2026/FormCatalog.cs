@@ -7,13 +7,17 @@ namespace WinFormOnlineShop_2026
     {
         Catalog catalog = new Catalog();
         Catalog basket = new Catalog();
+        bool indicatorSortByName = true;
+        bool indicatorSortByPrice = true;
         public FormCatalog()
         {
             InitializeComponent();
             catalog.Add(new Product("Вертолет", 100, "Игрушка веселая"));
             catalog.Add(new Product("Майка", 1005, "С принтом"));
             catalog.Add(new Product("Тапки", 250, "Пляжные"));
+            catalog.Add(new Product("Бублик", 5, "Вкусный"));
             catalog.Add(new Product("Тетрадь", 17, "По информатике"));
+            catalog.Add(new Product("Азбука", 67, "Учиться"));
             ShowCatalog();
             listBoxCatalog.SelectedIndex = 0;
             labelProductName.Text = catalog[1].Name;
@@ -22,6 +26,7 @@ namespace WinFormOnlineShop_2026
         }
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{product.Name} | {product.Price} рублей");
         }
@@ -66,6 +71,38 @@ namespace WinFormOnlineShop_2026
         private void FormCatalog_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void buttonSortByName_Click(object sender, EventArgs e)
+        {
+            if (indicatorSortByName)
+            {
+                catalog.NameSort();
+                indicatorSortByName = false;
+                ShowCatalog();
+            }
+            else
+            {
+                catalog.NameSortReverse();
+                indicatorSortByName = true;
+                ShowCatalog();
+            }
+        }
+
+        private void buttonSortByPrice_Click(object sender, EventArgs e)
+        {
+            if (indicatorSortByPrice)
+            {
+                catalog.PriceSort();
+                indicatorSortByPrice = false;
+                ShowCatalog();
+            }
+            else
+            {
+                catalog.PriceSortReverse();
+                indicatorSortByPrice = true;
+                ShowCatalog();
+            }
         }
     }
 }
