@@ -38,6 +38,8 @@
             labelDescription = new Label();
             labelProductName = new Label();
             label2 = new Label();
+            buttonSortByName = new Button();
+            buttonSortByPrice = new Button();
             panelCatalog.SuspendLayout();
             panelProduct.SuspendLayout();
             SuspendLayout();
@@ -82,6 +84,8 @@
             // panelProduct
             // 
             panelProduct.BackColor = SystemColors.ControlLight;
+            panelProduct.Controls.Add(buttonSortByPrice);
+            panelProduct.Controls.Add(buttonSortByName);
             panelProduct.Controls.Add(buttonOpenBasket);
             panelProduct.Controls.Add(buttonAddToBasket);
             panelProduct.Controls.Add(labelDescription);
@@ -143,6 +147,24 @@
             label2.TabIndex = 1;
             label2.Text = "Карточка товара";
             // 
+            // buttonSortByName
+            // 
+            buttonSortByName.Location = new Point(6, 12);
+            buttonSortByName.Name = "buttonSortByName";
+            buttonSortByName.Size = new Size(147, 23);
+            buttonSortByName.TabIndex = 6;
+            buttonSortByName.Text = "Сортировать по имени";
+            buttonSortByName.UseVisualStyleBackColor = true;
+            // 
+            // buttonSortByPrice
+            // 
+            buttonSortByPrice.Location = new Point(6, 41);
+            buttonSortByPrice.Name = "buttonSortByPrice";
+            buttonSortByPrice.Size = new Size(147, 23);
+            buttonSortByPrice.TabIndex = 7;
+            buttonSortByPrice.Text = "Сортировать по цене";
+            buttonSortByPrice.UseVisualStyleBackColor = true;
+            // 
             // FormCatalog
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -153,6 +175,7 @@
             Controls.Add(panelCatalog);
             Name = "FormCatalog";
             Text = "Каталог";
+            Load += FormCatalog_Load;
             panelCatalog.ResumeLayout(false);
             panelCatalog.PerformLayout();
             panelProduct.ResumeLayout(false);
@@ -172,5 +195,7 @@
         private Label labelDescription;
         private Button buttonOpenBasket;
         private Button buttonAddToBasket;
+        private Button buttonSortByPrice;
+        private Button buttonSortByName;
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShop
 {
-    public class Product
+    public class Product: IComparable<Product>
     {
         public decimal Price { get; }
         public string Name { get; }
@@ -32,7 +32,6 @@ namespace OnlineShop
 
         public void IncreaseQuantity()
         {
-            //if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
             Quantity ++;
         }
 
@@ -44,6 +43,12 @@ namespace OnlineShop
         public override string ToString()
         {
             return $"{Name} ({Description} - {Price})";
+        }
+
+        public int CompareTo(Product other)
+        {
+            if (other == null) return 1;
+            return string.Compare(Name, other.Name, StringComparison.CurrentCulture);
         }
     }
 }

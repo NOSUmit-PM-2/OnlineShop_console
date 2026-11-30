@@ -22,20 +22,24 @@ namespace WinFormOnlineShop_2026
         }
         void ShowCatalog()
         {
-            foreach (Product product in catalog.getAll())
-                listBoxCatalog.Items.Add($"{product.Name}");
+            foreach (Product product in catalog)
+                listBoxCatalog.Items.Add($"{product.Name} | {product.Price} рублей");
+        }
+        void ShowProduct(int index)
+        {
+            labelProductName.Text = catalog[index + 1].Name;
+            labelDescription.Text = catalog[index + 1].Description;
+            labelDescription.Text += "\n" + "Цена товара: " + catalog[index + 1].Price;
         }
 
         private void listBoxCatalog_SelectedIndexChanged(object sender, EventArgs e)
         {
-            labelProductName.Text = catalog[listBoxCatalog.SelectedIndex + 1].Name;
-            labelDescription.Text = catalog[listBoxCatalog.SelectedIndex + 1].Description;
-            labelDescription.Text += "\n" + "Цена товара: " + catalog[listBoxCatalog.SelectedIndex + 1].Price;
+            ShowProduct(listBoxCatalog.SelectedIndex);
         }
         void AddOrIncrease(Catalog basket, Product product)
         {
             bool flag = false;
-            for (int i = 1; i < basket.Count()+1;i++)
+            for (int i = 1; i < basket.Count() + 1; i++)
             {
                 if (basket[i].Name == product.Name)
                 {
@@ -45,7 +49,7 @@ namespace WinFormOnlineShop_2026
             }
             if (flag) { return; }
             if (!flag)
-            basket.Add(new Product(product.Name, product.Price, product.Description, product.Quantity));
+                basket.Add(new Product(product.Name, product.Price, product.Description, product.Quantity));
         }
         private void buttonAddToBasket_Click(object sender, EventArgs e)
         {
@@ -57,6 +61,11 @@ namespace WinFormOnlineShop_2026
         {
             FormBasket formbasket = new FormBasket(basket);
             formbasket.ShowDialog();
+        }
+
+        private void FormCatalog_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
