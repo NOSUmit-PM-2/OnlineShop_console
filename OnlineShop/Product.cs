@@ -38,11 +38,26 @@ namespace OnlineShop
         }
     }
 
-    public class ProductPriceComparer : IComparer<Product>
+    public class ProductPriceComparer: IComparer<Product>
     {
         public int Compare(Product x, Product y)
         {
-            return x.Price.CompareTo(y.Price);
+           return x.Price.CompareTo(y.Price);
+        }
+    }
+
+    public class ReverseProductComparer<T>: IComparer<T>
+    {
+        private IComparer<T> comparer;
+
+        public ReverseProductComparer(IComparer<T> comparer)
+        {
+            this.comparer = comparer;
+        }
+
+        public int Compare(T x, T y)
+        {
+            return comparer.Compare(y, x);
         }
     }
 

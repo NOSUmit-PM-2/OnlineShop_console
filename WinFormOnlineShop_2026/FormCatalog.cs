@@ -7,14 +7,19 @@ namespace WinFormOnlineShop_2026
         Catalog catalog = new Catalog();
         Cart userCart = new Cart();
         Product choosenProduct = null;
+        bool SortByName = true;
+        bool SortByPrice = true;
 
         public FormCatalog()
         {
             InitializeComponent();
             catalog.Add(new Product("Вертолет", 100, "игрушка"));
             catalog.Add(new Product("Майка", 1005, "с принтом"));
-            catalog.Add(new Product("Тапки", 250, "пляжные"));
             catalog.Add(new Product("Тетрадь", 17, "в клетку"));
+            catalog.Add(new Product("Тапки", 250, "пляжные"));
+            catalog.Add(new Product("Карандаш", 17, "хороший"));
+            catalog.Add(new Product("Борщ", 403, "красный"));
+
             ShowCatalog();
         }
 
@@ -60,16 +65,29 @@ namespace WinFormOnlineShop_2026
 
         private void buttonSortByLetters_Click(object sender, EventArgs e)
         {
-            IComparer<Product> comparer = new ProductNameComparer();
+            IComparer<Product> comparer;
+
+            if (SortByName)
+                comparer = new ProductNameComparer();
+            else
+                comparer = new ReverseProductComparer<Product>(new ProductNameComparer());
+
             catalog.Sort(comparer);
+            SortByName = !SortByName;
 
             ShowCatalog();
         }
 
         private void buttonSortByPrice_Click(object sender, EventArgs e)
         {
-            IComparer<Product> comparer = new ProductPriceComparer();
+            IComparer<Product> comparer;
+            if (SortByPrice)
+                comparer = new ProductPriceComparer();
+            else
+                comparer = new ReverseProductComparer<Product>(new ProductPriceComparer());
+
             catalog.Sort(comparer);
+            SortByPrice = !SortByPrice;
 
             ShowCatalog();
         }
