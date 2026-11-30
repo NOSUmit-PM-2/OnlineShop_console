@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panelCatalog = new Panel();
+            buttonSortByLetters = new Button();
+            buttonSortByPrice = new Button();
             listBoxCatalog = new ListBox();
             label1 = new Label();
             splitter1 = new Splitter();
@@ -44,6 +46,8 @@
             // 
             // panelCatalog
             // 
+            panelCatalog.Controls.Add(buttonSortByLetters);
+            panelCatalog.Controls.Add(buttonSortByPrice);
             panelCatalog.Controls.Add(listBoxCatalog);
             panelCatalog.Controls.Add(label1);
             panelCatalog.Dock = DockStyle.Left;
@@ -51,6 +55,27 @@
             panelCatalog.Name = "panelCatalog";
             panelCatalog.Size = new Size(252, 450);
             panelCatalog.TabIndex = 0;
+            // 
+            // buttonSortByLetters
+            // 
+            buttonSortByLetters.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            buttonSortByLetters.Location = new Point(165, 12);
+            buttonSortByLetters.Name = "buttonSortByLetters";
+            buttonSortByLetters.Size = new Size(41, 43);
+            buttonSortByLetters.TabIndex = 3;
+            buttonSortByLetters.Text = "А-Я";
+            buttonSortByLetters.UseVisualStyleBackColor = true;
+            buttonSortByLetters.Click += buttonSortByLetters_Click;
+            // 
+            // buttonSortByPrice
+            // 
+            buttonSortByPrice.Font = new Font("Segoe UI", 15F);
+            buttonSortByPrice.Location = new Point(119, 12);
+            buttonSortByPrice.Name = "buttonSortByPrice";
+            buttonSortByPrice.Size = new Size(40, 43);
+            buttonSortByPrice.TabIndex = 2;
+            buttonSortByPrice.Text = "⇵";
+            buttonSortByPrice.UseVisualStyleBackColor = true;
             // 
             // listBoxCatalog
             // 
@@ -66,7 +91,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(27, 30);
+            label1.Location = new Point(12, 26);
             label1.Name = "label1";
             label1.Size = new Size(95, 15);
             label1.TabIndex = 0;
@@ -176,5 +201,7 @@
         private Label labelDescription;
         private Button buttonAdd;
         private Button buttonCart;
+        private Button buttonSortByLetters;
+        private Button buttonSortByPrice;
     }
 }

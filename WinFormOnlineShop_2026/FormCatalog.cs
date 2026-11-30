@@ -60,5 +60,17 @@ namespace WinFormOnlineShop_2026
             UserCart cartForm = new UserCart(userCart);
             cartForm.Show();
         }
+
+        private void buttonSortByLetters_Click(object sender, EventArgs e)
+        {
+            string text = "а";
+            foreach (var item in catalog)
+            {
+                if (((Product)item).Name == "Майка")
+                    text = "ВОТ";
+
+            }
+            MessageBox.Show(text);
+        }
     }
 }
